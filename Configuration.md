@@ -362,10 +362,10 @@ Determines the list of section labels that are to be added to the linker script
 
 Determines whether to add wildcards for section linking in the linker script (.rodata* for example)
 
-### ld_use_follows
+### ld_use_symbolic_vram_addreses
 
-Determines whether to use "follows" settings to determine locations of overlays in the linker script.
-If disabled, this effectively ignores "follows" directives in the yaml.
+Determines whether to use `follows_vram` (segment option) and `vram_symbol` / `follows_classes` (vram_class options) to calculate vram addresses in the linker script.
+Enabled by default. If disabled, this uses the plain integer values for vram addresses defined in the yaml.
 
 ### ld_partial_linking
 
@@ -414,6 +414,15 @@ It must be either an integer, which will be used as the parameter for the `FILL`
 This behavior can be customized per segment too. See [ld_fill_value](Segments.md#ld_fill_value) on the Segments section.
 
 Defaults to 0.
+
+
+### ld_bss_is_noload
+
+Allows to control if `bss` sections (and derivatived sections) will be put on a `NOLOAD` segment on the generated linker script or not.
+
+Applies to all `bss` (`sbss`, `common`, `scommon`, etc) sections.
+
+Defaults to `True`, meaning `bss` sections will be put on `NOLOAD` segments.
 
 
 ## C file options
@@ -515,6 +524,10 @@ Valid values:
 
 `o32`` is highly recommended, as it provides logically named registers for floating point instructions.
 For more info, see https://gist.github.com/EllipticEllipsis/27eef11205c7a59d8ea85632bc49224d
+
+### named_regs_for_c_funcs
+
+Determines whether functions inside c files should have named registers
 
 ### add_set_gp_64
 
