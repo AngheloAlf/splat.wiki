@@ -43,6 +43,30 @@ Hand-written Assembly, `hasm`, similar to `asm` except it will not overwrite any
   start: 0xABC
 ```
 
+### `asmtu`
+
+**Description:**
+
+Allows disassembling every section of an object that share the same name into the same assembly file.
+This is a better parallel to how an object is compiled from a [TU](https://en.wikipedia.org/wiki/Translation_unit_(programming)) than disassembling each section to individual assembly files.
+
+This is specially useful when dealing with symbols that may not be globally visible (locally binded symbols), because those symbols should be visible to the whole TU but disassembling each section individually disallows this visibility.
+
+This segment requires that every other segment that shares the same name must have their segment type be prefixed with a dot.
+
+```yaml
+    subsegments:
+      # ...
+      - [0x000100, asmtu, code/allai]
+      # ...
+      - [0x324680, .data, code/allai] # Note `.data` instead of `data`
+      # ...
+      - [0x350100, .rodata, code/allai]
+      # ...
+      - { type: .bss, vram: 0x004B10C8, name: code/allai }
+      # ...
+```
+
 ## `bin`
 
 **Description:**
@@ -450,13 +474,13 @@ splat will try to disassemble all the data from this segment as individual doubl
 
 ### `ctor`
 
-`ctor` is used by certain compilers (like MWCC) to store pointers to functions that initialize C++ global data objects.
+`ctor` is used by certain compilers (like MWCCPS2) to store pointers to functions that initialize C++ global data objects.
 
 The disassembly of this section is tweaked to avoid confusing its data with other types of data, this is because the disassembler can sometimes get confused and disassemble a pointer as a float, string, etc.
 
 ### `vtables`
 
-`vtables` is used by certain compilers (like MWCC) to store the virtual tables of C++ classes
+`vtables` is used by certain compilers (like MWCCPS2) to store the virtual tables of C++ classes
 
 The disassembly of this section is tweaked to avoid confusing its data with other types of data, this is because the disassembler can sometimes get confused and disassemble a pointer as a float, string, etc.
 
